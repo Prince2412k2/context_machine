@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+
+docker stop $(docker ps -q --filter "ancestor=context-machine") 2>/dev/null
+
+docker rm $(docker ps -a -q --filter "ancestor=context-machine") 2>/dev/null
+
+docker run --env-file .env -p 8000:8000 context-machine
