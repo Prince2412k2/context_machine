@@ -1,0 +1,30 @@
+
+services:
+  backend:
+    build:
+      context: ./context-machine
+      dockerfile: Dockerfile
+    container_name: cm_backend
+    env_file:
+      - ./context-machine/.env
+    ports:
+      - "8000:8000"
+    networks:
+      - context-net
+
+  frontend:
+    build:
+      context: ./context-canvas-91
+      dockerfile: Dockerfile
+    container_name: cm_frontend
+    env_file:
+      - ./context-canvas-91/.env
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    networks:
+      - context-net
+
+networks:
+  context-net:

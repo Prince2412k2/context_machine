@@ -1,0 +1,28 @@
+
+# Node stuff
+node_modules
+npm-debug.log
+yarn-debug.log
+yarn-error.log
+.pnpm-store
+
+# Build artifacts
+dist
+build
+*.cache
+
+# Dependencies installed by OS or tools
+.DS_Store
+*.swp
+
+# Git and local history
+.git
+.gitignore
+
+# Editor metadata
+.vscode
+.idea
+
+# Env files (never send secrets into the image)
+.env
+.env.*
